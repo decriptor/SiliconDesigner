@@ -1,0 +1,117 @@
+/* ── Base ─────────────────────────────────────── */
+* { box-sizing: border-box; }
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #364fc733; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #364fc766; }
+
+/* ── Menu Buttons ─────────────────────────────── */
+.menu-btn {
+  @apply px-2.5 py-1 rounded text-silicon-300 hover:text-white hover:bg-silicon-800/60 transition-colors duration-150;
+}
+
+/* ── Tool Buttons ─────────────────────────────── */
+.tool-btn {
+  @apply flex items-center justify-center w-full aspect-square rounded-md
+         bg-silicon-900/50 border border-transparent
+         text-silicon-400 hover:text-white hover:bg-silicon-800/80 hover:border-silicon-700/50
+         transition-all duration-150;
+}
+.tool-btn.active {
+  @apply bg-violet-600/30 border-violet-500/60 text-violet-300 shadow-sm shadow-violet-500/10;
+}
+
+/* ── Layer Items ──────────────────────────────── */
+.layer-item {
+  @apply flex items-center gap-2 px-2 py-1.5 rounded-md cursor-pointer
+         hover:bg-silicon-800/40 transition-colors duration-100 text-xs;
+}
+.layer-item.active {
+  @apply bg-silicon-800/60 ring-1 ring-silicon-600/40;
+}
+.layer-swatch {
+  @apply w-5 h-3.5 rounded-sm border border-white/10 flex-shrink-0;
+}
+.layer-name {
+  @apply flex-1 text-silicon-300 font-medium;
+}
+.layer-vis-btn {
+  @apply w-5 h-5 flex items-center justify-center rounded text-silicon-500
+         hover:text-white hover:bg-silicon-700/40 transition-colors text-[10px];
+}
+
+/* ── Bus Width Buttons ────────────────────────── */
+.bus-btn {
+  @apply flex-1 px-1 py-1 rounded text-[10px] font-mono text-silicon-400
+         bg-silicon-900/60 border border-transparent
+         hover:border-violet-500/40 hover:text-violet-300 transition-all duration-150;
+}
+.bus-btn.active {
+  @apply bg-violet-600/20 border-violet-500/50 text-violet-300;
+}
+
+/* ── Cell Library Buttons ─────────────────────── */
+.cell-btn {
+  @apply p-2 rounded-md bg-silicon-900/50 border border-silicon-800/40
+         hover:border-emerald-500/40 hover:bg-emerald-900/20 transition-all duration-150
+         text-center cursor-pointer;
+}
+
+/* ── Option Select ────────────────────────────── */
+.option-select {
+  @apply bg-silicon-900/80 border border-silicon-700/40 rounded px-1.5 py-0.5
+         text-xs text-silicon-300 outline-none focus:border-violet-500/60;
+}
+
+/* ── Property Input ───────────────────────────── */
+.prop-input {
+  @apply bg-silicon-900/80 border border-silicon-700/40 rounded px-2 py-1
+         text-xs text-silicon-200 outline-none focus:border-violet-500/60 w-full font-mono;
+}
+
+/* ── Hierarchy Tree ───────────────────────────── */
+.hier-node {
+  @apply flex items-center gap-1.5 px-2 py-1 rounded cursor-pointer
+         hover:bg-silicon-800/40 transition-colors;
+}
+.hier-node.active {
+  @apply bg-violet-600/20 text-violet-300;
+}
+.hier-icon {
+  @apply w-3 h-3 text-silicon-500;
+}
+
+/* ── Canvas Cursor Overrides ──────────────────── */
+#layout-canvas { display: block; }
+#layout-canvas.tool-select { cursor: default; }
+#layout-canvas.tool-rect { cursor: crosshair; }
+#layout-canvas.tool-wire { cursor: crosshair; }
+#layout-canvas.tool-via { cursor: cell; }
+#layout-canvas.tool-label { cursor: text; }
+#layout-canvas.tool-measure { cursor: crosshair; }
+#layout-canvas.tool-erase { cursor: pointer; }
+#layout-canvas.tool-pan { cursor: grab; }
+#layout-canvas.tool-pan:active { cursor: grabbing; }
+#layout-canvas.panning { cursor: grabbing !important; }
+
+/* ── DRC Styling ──────────────────────────────── */
+.drc-error {
+  @apply flex items-start gap-2 p-2 rounded bg-red-900/20 border border-red-500/30;
+}
+.drc-warn {
+  @apply flex items-start gap-2 p-2 rounded bg-amber-900/20 border border-amber-500/30;
+}
+.drc-pass {
+  @apply flex items-start gap-2 p-2 rounded bg-emerald-900/20 border border-emerald-500/30;
+}
+
+/* ── Animations ───────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139, 92, 246, 0); }
+  50% { box-shadow: 0 0 12px 2px rgba(139, 92, 246, 0.3); }
+}
+.pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* Cross-section gradient layers */
+.xsec-substrate { background: linear-gradient(180deg, #4a3728, #3d2e22); }
+.xsec-oxide { background: linear-gradient(180deg, #8ecae6, #7ab8d6); }
